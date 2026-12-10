@@ -1,0 +1,2415 @@
+{
+ "version": 1,
+ "note": "Typical list prices, mid-2026. Check before release; users can always change the price.",
+ "services": [
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "category": "video",
+   "aliases": [
+    "netflix"
+   ],
+   "manageURL": "https://www.netflix.com/youraccount",
+   "plans": [
+    {
+     "name": "Standard with ads",
+     "period": "monthly",
+     "prices": {
+      "USD": "7.99",
+      "GBP": "5.99",
+      "EUR": "5.99"
+     }
+    },
+    {
+     "name": "Standard",
+     "period": "monthly",
+     "prices": {
+      "USD": "17.99",
+      "GBP": "12.99",
+      "EUR": "13.99"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "24.99",
+      "GBP": "18.99",
+      "EUR": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "youtube-premium",
+   "name": "YouTube Premium",
+   "category": "video",
+   "aliases": [
+    "youtube premium",
+    "youtube"
+   ],
+   "manageURL": "https://www.youtube.com/paid_memberships",
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "13.99",
+      "GBP": "12.99",
+      "EUR": "12.99"
+     }
+    },
+    {
+     "name": "Family",
+     "period": "monthly",
+     "prices": {
+      "USD": "22.99",
+      "GBP": "19.99",
+      "EUR": "23.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "disney-plus",
+   "name": "Disney+",
+   "category": "video",
+   "aliases": [
+    "disney+",
+    "disney plus",
+    "disney"
+   ],
+   "manageURL": "https://www.disneyplus.com/account",
+   "plans": [
+    {
+     "name": "Standard with ads",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "15.99"
+     }
+    },
+    {
+     "name": "Standard",
+     "period": "monthly",
+     "prices": {
+      "GBP": "5.99",
+      "EUR": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hulu",
+   "name": "Hulu",
+   "category": "video",
+   "aliases": [
+    "hulu"
+   ],
+   "manageURL": "https://secure.hulu.com/account",
+   "plans": [
+    {
+     "name": "With ads",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    },
+    {
+     "name": "No ads",
+     "period": "monthly",
+     "prices": {
+      "USD": "18.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "max",
+   "name": "HBO Max",
+   "category": "video",
+   "aliases": [
+    "hbo max",
+    "max",
+    "hbo"
+   ],
+   "manageURL": "https://auth.hbomax.com/subscription",
+   "plans": [
+    {
+     "name": "Basic with ads",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99"
+     }
+    },
+    {
+     "name": "Standard",
+     "period": "monthly",
+     "prices": {
+      "USD": "18.49"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "22.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prime-video",
+   "name": "Prime Video",
+   "category": "video",
+   "aliases": [
+    "prime video",
+    "amazon prime video"
+   ],
+   "manageURL": "https://www.amazon.com/gp/video/settings",
+   "plans": [
+    {
+     "name": "Standalone",
+     "period": "monthly",
+     "prices": {
+      "USD": "8.99",
+      "GBP": "5.99",
+      "EUR": "8.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apple-tv",
+   "name": "Apple TV",
+   "category": "video",
+   "aliases": [
+    "apple tv",
+    "apple tv+",
+    "apple tv plus"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99",
+      "GBP": "8.99",
+      "EUR": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "paramount-plus",
+   "name": "Paramount+",
+   "category": "video",
+   "aliases": [
+    "paramount+",
+    "paramount plus"
+   ],
+   "manageURL": "https://www.paramountplus.com/account/",
+   "plans": [
+    {
+     "name": "Essential",
+     "period": "monthly",
+     "prices": {
+      "USD": "7.99"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "category": "video",
+   "aliases": [
+    "peacock"
+   ],
+   "manageURL": "https://www.peacocktv.com/account",
+   "plans": [
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99"
+     }
+    },
+    {
+     "name": "Premium Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "16.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "crunchyroll",
+   "name": "Crunchyroll",
+   "category": "video",
+   "aliases": [
+    "crunchyroll"
+   ],
+   "manageURL": "https://www.crunchyroll.com/account/membership",
+   "plans": [
+    {
+     "name": "Fan",
+     "period": "monthly",
+     "prices": {
+      "USD": "7.99"
+     }
+    },
+    {
+     "name": "Mega Fan",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "espn-plus",
+   "name": "ESPN+",
+   "category": "video",
+   "aliases": [
+    "espn+",
+    "espn"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dazn",
+   "name": "DAZN",
+   "category": "video",
+   "aliases": [
+    "dazn"
+   ],
+   "manageURL": "https://www.dazn.com/myaccount",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "24.99",
+      "GBP": "14.99",
+      "EUR": "29.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mubi",
+   "name": "MUBI",
+   "category": "video",
+   "aliases": [
+    "mubi"
+   ],
+   "manageURL": "https://mubi.com/account",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "14.99",
+      "GBP": "12.99",
+      "EUR": "12.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "discovery-plus",
+   "name": "discovery+",
+   "category": "video",
+   "aliases": [
+    "discovery+",
+    "discovery plus"
+   ],
+   "plans": [
+    {
+     "name": "With ads",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.99"
+     }
+    },
+    {
+     "name": "Ad-free",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "youtube-tv",
+   "name": "YouTube TV",
+   "category": "video",
+   "aliases": [
+    "youtube tv"
+   ],
+   "manageURL": "https://tv.youtube.com/settings",
+   "plans": [
+    {
+     "name": "Base plan",
+     "period": "monthly",
+     "prices": {
+      "USD": "82.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sling",
+   "name": "Sling TV",
+   "category": "video",
+   "aliases": [
+    "sling tv"
+   ],
+   "manageURL": "https://www.sling.com/my-account",
+   "plans": [
+    {
+     "name": "Orange or Blue",
+     "period": "monthly",
+     "prices": {
+      "USD": "45.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "now-tv",
+   "name": "NOW",
+   "category": "video",
+   "aliases": [
+    "now",
+    "now tv"
+   ],
+   "manageURL": "https://www.nowtv.com/gb/my-account",
+   "plans": [
+    {
+     "name": "Entertainment",
+     "period": "monthly",
+     "prices": {
+      "GBP": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "britbox",
+   "name": "BritBox",
+   "category": "video",
+   "aliases": [
+    "britbox"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "8.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "twitch",
+   "name": "Twitch Turbo",
+   "category": "video",
+   "aliases": [
+    "twitch turbo",
+    "twitch"
+   ],
+   "manageURL": "https://www.twitch.tv/subscriptions",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "category": "music",
+   "aliases": [
+    "spotify"
+   ],
+   "manageURL": "https://www.spotify.com/account/overview/",
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99",
+      "GBP": "11.99",
+      "EUR": "10.99"
+     }
+    },
+    {
+     "name": "Duo",
+     "period": "monthly",
+     "prices": {
+      "USD": "16.99",
+      "GBP": "16.99",
+      "EUR": "14.99"
+     }
+    },
+    {
+     "name": "Family",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99",
+      "GBP": "19.99",
+      "EUR": "17.99"
+     }
+    },
+    {
+     "name": "Student",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.99",
+      "GBP": "5.99",
+      "EUR": "5.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apple-music",
+   "name": "Apple Music",
+   "category": "music",
+   "aliases": [
+    "apple music"
+   ],
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99",
+      "GBP": "10.99",
+      "EUR": "10.99"
+     }
+    },
+    {
+     "name": "Family",
+     "period": "monthly",
+     "prices": {
+      "USD": "16.99",
+      "GBP": "16.99",
+      "EUR": "16.99"
+     }
+    },
+    {
+     "name": "Student",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.99",
+      "GBP": "5.99",
+      "EUR": "5.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "youtube-music",
+   "name": "YouTube Music",
+   "category": "music",
+   "aliases": [
+    "youtube music"
+   ],
+   "manageURL": "https://www.youtube.com/paid_memberships",
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99",
+      "GBP": "10.99",
+      "EUR": "10.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "amazon-music",
+   "name": "Amazon Music Unlimited",
+   "category": "music",
+   "aliases": [
+    "amazon music unlimited",
+    "amazon music"
+   ],
+   "manageURL": "https://www.amazon.com/music/settings",
+   "plans": [
+    {
+     "name": "Individual, Prime members",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99"
+     }
+    },
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tidal",
+   "name": "TIDAL",
+   "category": "music",
+   "aliases": [
+    "tidal"
+   ],
+   "manageURL": "https://account.tidal.com/subscription",
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99",
+      "GBP": "10.99",
+      "EUR": "10.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "deezer",
+   "name": "Deezer",
+   "category": "music",
+   "aliases": [
+    "deezer"
+   ],
+   "manageURL": "https://www.deezer.com/account/subscription",
+   "plans": [
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99",
+      "GBP": "11.99",
+      "EUR": "11.99"
+     }
+    },
+    {
+     "name": "Family",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99",
+      "EUR": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "soundcloud",
+   "name": "SoundCloud Go+",
+   "category": "music",
+   "aliases": [
+    "soundcloud go+",
+    "soundcloud"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "qobuz",
+   "name": "Qobuz",
+   "category": "music",
+   "aliases": [
+    "qobuz"
+   ],
+   "plans": [
+    {
+     "name": "Studio",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99",
+      "EUR": "12.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pandora",
+   "name": "Pandora",
+   "category": "music",
+   "aliases": [
+    "pandora"
+   ],
+   "plans": [
+    {
+     "name": "Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "4.99"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "audible",
+   "name": "Audible",
+   "category": "music",
+   "aliases": [
+    "audible"
+   ],
+   "manageURL": "https://www.audible.com/account/overview",
+   "plans": [
+    {
+     "name": "Premium Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "14.95",
+      "GBP": "8.99",
+      "EUR": "9.95"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kindle-unlimited",
+   "name": "Kindle Unlimited",
+   "category": "music",
+   "aliases": [
+    "kindle unlimited",
+    "kindle"
+   ],
+   "manageURL": "https://www.amazon.com/kindle-dbs/ku/ku-central",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99",
+      "GBP": "9.49",
+      "EUR": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "storytel",
+   "name": "Storytel",
+   "category": "music",
+   "aliases": [
+    "storytel"
+   ],
+   "plans": [
+    {
+     "name": "Unlimited",
+     "period": "monthly",
+     "prices": {
+      "EUR": "14.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "icloud",
+   "name": "iCloud+",
+   "category": "cloud",
+   "aliases": [
+    "icloud+",
+    "icloud"
+   ],
+   "plans": [
+    {
+     "name": "50 GB",
+     "period": "monthly",
+     "prices": {
+      "USD": "0.99",
+      "GBP": "0.99",
+      "EUR": "0.99"
+     }
+    },
+    {
+     "name": "200 GB",
+     "period": "monthly",
+     "prices": {
+      "USD": "2.99",
+      "GBP": "2.99",
+      "EUR": "2.99"
+     }
+    },
+    {
+     "name": "2 TB",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99",
+      "GBP": "8.99",
+      "EUR": "9.99"
+     }
+    },
+    {
+     "name": "6 TB",
+     "period": "monthly",
+     "prices": {
+      "USD": "29.99"
+     }
+    },
+    {
+     "name": "12 TB",
+     "period": "monthly",
+     "prices": {
+      "USD": "59.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apple-one",
+   "name": "Apple One",
+   "category": "cloud",
+   "aliases": [
+    "apple one"
+   ],
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.95",
+      "GBP": "18.95",
+      "EUR": "19.95"
+     }
+    },
+    {
+     "name": "Family",
+     "period": "monthly",
+     "prices": {
+      "USD": "25.95",
+      "GBP": "24.95",
+      "EUR": "25.95"
+     }
+    },
+    {
+     "name": "Premier",
+     "period": "monthly",
+     "prices": {
+      "USD": "37.95"
+     }
+    }
+   ]
+  },
+  {
+   "id": "google-one",
+   "name": "Google One",
+   "category": "cloud",
+   "aliases": [
+    "google one",
+    "google ai"
+   ],
+   "manageURL": "https://one.google.com/storage",
+   "plans": [
+    {
+     "name": "100 GB",
+     "period": "monthly",
+     "prices": {
+      "USD": "1.99",
+      "GBP": "1.59",
+      "EUR": "1.99"
+     }
+    },
+    {
+     "name": "2 TB",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99",
+      "GBP": "7.99",
+      "EUR": "9.99"
+     }
+    },
+    {
+     "name": "AI Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dropbox",
+   "name": "Dropbox",
+   "category": "cloud",
+   "aliases": [
+    "dropbox"
+   ],
+   "manageURL": "https://www.dropbox.com/account/plan",
+   "plans": [
+    {
+     "name": "Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99",
+      "GBP": "9.99",
+      "EUR": "11.99"
+     }
+    },
+    {
+     "name": "Essentials",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "microsoft-365",
+   "name": "Microsoft 365",
+   "category": "software",
+   "aliases": [
+    "microsoft 365",
+    "office 365",
+    "microsoft 365"
+   ],
+   "manageURL": "https://account.microsoft.com/services",
+   "plans": [
+    {
+     "name": "Personal",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99",
+      "GBP": "8.99",
+      "EUR": "10.00"
+     }
+    },
+    {
+     "name": "Family",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99",
+      "GBP": "10.99",
+      "EUR": "13.00"
+     }
+    },
+    {
+     "name": "Personal",
+     "period": "yearly",
+     "prices": {
+      "USD": "99.99",
+      "GBP": "89.99",
+      "EUR": "99.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "onedrive",
+   "name": "OneDrive",
+   "category": "cloud",
+   "aliases": [
+    "onedrive"
+   ],
+   "manageURL": "https://account.microsoft.com/services",
+   "plans": [
+    {
+     "name": "Standalone 100 GB",
+     "period": "monthly",
+     "prices": {
+      "USD": "1.99",
+      "GBP": "1.99",
+      "EUR": "2.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "proton",
+   "name": "Proton",
+   "category": "cloud",
+   "aliases": [
+    "proton",
+    "proton mail",
+    "protonmail",
+    "proton vpn"
+   ],
+   "manageURL": "https://account.proton.me/dashboard",
+   "plans": [
+    {
+     "name": "Unlimited",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99",
+      "EUR": "12.99"
+     }
+    },
+    {
+     "name": "Mail Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "4.99",
+      "EUR": "4.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "backblaze",
+   "name": "Backblaze",
+   "category": "cloud",
+   "aliases": [
+    "backblaze"
+   ],
+   "plans": [
+    {
+     "name": "Personal Backup",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pcloud",
+   "name": "pCloud",
+   "category": "cloud",
+   "aliases": [
+    "pcloud"
+   ],
+   "plans": [
+    {
+     "name": "Premium 500 GB",
+     "period": "monthly",
+     "prices": {
+      "USD": "4.99",
+      "EUR": "4.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "category": "software",
+   "aliases": [
+    "chatgpt",
+    "openai"
+   ],
+   "manageURL": "https://chatgpt.com/#settings/Subscription",
+   "plans": [
+    {
+     "name": "Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "20.00",
+      "GBP": "20.00",
+      "EUR": "23.00"
+     }
+    },
+    {
+     "name": "Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "200.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "claude",
+   "name": "Claude",
+   "category": "software",
+   "aliases": [
+    "claude",
+    "anthropic"
+   ],
+   "manageURL": "https://claude.ai/settings/billing",
+   "plans": [
+    {
+     "name": "Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "20.00",
+      "GBP": "18.00",
+      "EUR": "18.00"
+     }
+    },
+    {
+     "name": "Max",
+     "period": "monthly",
+     "prices": {
+      "USD": "100.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gemini",
+   "name": "Google AI Pro",
+   "category": "software",
+   "aliases": [
+    "google ai pro",
+    "gemini"
+   ],
+   "manageURL": "https://one.google.com/storage",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity Pro",
+   "category": "software",
+   "aliases": [
+    "perplexity pro",
+    "perplexity"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "20.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "category": "software",
+   "aliases": [
+    "github copilot",
+    "copilot"
+   ],
+   "manageURL": "https://github.com/settings/billing",
+   "plans": [
+    {
+     "name": "Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "10.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adobe-cc",
+   "name": "Adobe Creative Cloud",
+   "category": "software",
+   "aliases": [
+    "adobe creative cloud",
+    "adobe"
+   ],
+   "manageURL": "https://account.adobe.com/plans",
+   "plans": [
+    {
+     "name": "Pro, all apps",
+     "period": "monthly",
+     "prices": {
+      "USD": "69.99"
+     }
+    },
+    {
+     "name": "Photography",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adobe-photoshop",
+   "name": "Adobe Photoshop",
+   "category": "software",
+   "aliases": [
+    "adobe photoshop",
+    "photoshop"
+   ],
+   "manageURL": "https://account.adobe.com/plans",
+   "plans": [
+    {
+     "name": "Single app",
+     "period": "monthly",
+     "prices": {
+      "USD": "22.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adobe-lightroom",
+   "name": "Adobe Lightroom",
+   "category": "software",
+   "aliases": [
+    "adobe lightroom",
+    "lightroom"
+   ],
+   "manageURL": "https://account.adobe.com/plans",
+   "plans": [
+    {
+     "name": "1 TB",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "adobe-acrobat",
+   "name": "Adobe Acrobat Pro",
+   "category": "software",
+   "aliases": [
+    "adobe acrobat pro",
+    "acrobat"
+   ],
+   "manageURL": "https://account.adobe.com/plans",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "29.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "canva",
+   "name": "Canva Pro",
+   "category": "software",
+   "aliases": [
+    "canva pro",
+    "canva"
+   ],
+   "manageURL": "https://www.canva.com/settings/billing-and-plans",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "15.00"
+     }
+    },
+    {
+     "name": "Yearly",
+     "period": "yearly",
+     "prices": {
+      "USD": "120.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "category": "software",
+   "aliases": [
+    "notion"
+   ],
+   "manageURL": "https://www.notion.so/my-account",
+   "plans": [
+    {
+     "name": "Plus",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "category": "software",
+   "aliases": [
+    "figma"
+   ],
+   "plans": [
+    {
+     "name": "Professional",
+     "period": "monthly",
+     "prices": {
+      "USD": "20.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "grammarly",
+   "name": "Grammarly",
+   "category": "software",
+   "aliases": [
+    "grammarly"
+   ],
+   "manageURL": "https://account.grammarly.com/subscription",
+   "plans": [
+    {
+     "name": "Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "30.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1password",
+   "name": "1Password",
+   "category": "software",
+   "aliases": [
+    "1password",
+    "1 password"
+   ],
+   "manageURL": "https://my.1password.com/profile",
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "monthly",
+     "prices": {
+      "USD": "2.99"
+     }
+    },
+    {
+     "name": "Families",
+     "period": "monthly",
+     "prices": {
+      "USD": "4.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bitwarden",
+   "name": "Bitwarden",
+   "category": "software",
+   "aliases": [
+    "bitwarden"
+   ],
+   "plans": [
+    {
+     "name": "Premium",
+     "period": "yearly",
+     "prices": {
+      "USD": "10.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nordvpn",
+   "name": "NordVPN",
+   "category": "software",
+   "aliases": [
+    "nordvpn",
+    "nord vpn"
+   ],
+   "manageURL": "https://my.nordaccount.com/dashboard/",
+   "plans": [
+    {
+     "name": "Basic",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "expressvpn",
+   "name": "ExpressVPN",
+   "category": "software",
+   "aliases": [
+    "expressvpn",
+    "express vpn"
+   ],
+   "manageURL": "https://www.expressvpn.com/subscriptions",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.95"
+     }
+    }
+   ]
+  },
+  {
+   "id": "surfshark",
+   "name": "Surfshark",
+   "category": "software",
+   "aliases": [
+    "surfshark"
+   ],
+   "plans": [
+    {
+     "name": "Starter",
+     "period": "monthly",
+     "prices": {
+      "USD": "15.45"
+     }
+    }
+   ]
+  },
+  {
+   "id": "todoist",
+   "name": "Todoist",
+   "category": "software",
+   "aliases": [
+    "todoist"
+   ],
+   "plans": [
+    {
+     "name": "Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "evernote",
+   "name": "Evernote",
+   "category": "software",
+   "aliases": [
+    "evernote"
+   ],
+   "plans": [
+    {
+     "name": "Personal",
+     "period": "monthly",
+     "prices": {
+      "USD": "14.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "setapp",
+   "name": "Setapp",
+   "category": "software",
+   "aliases": [
+    "setapp"
+   ],
+   "manageURL": "https://my.setapp.com/subscription",
+   "plans": [
+    {
+     "name": "Mac",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "duolingo",
+   "name": "Duolingo",
+   "category": "software",
+   "aliases": [
+    "duolingo",
+    "duolingo super"
+   ],
+   "plans": [
+    {
+     "name": "Super",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99"
+     }
+    },
+    {
+     "name": "Super",
+     "period": "yearly",
+     "prices": {
+      "USD": "84.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn Premium",
+   "category": "software",
+   "aliases": [
+    "linkedin premium",
+    "linkedin"
+   ],
+   "manageURL": "https://www.linkedin.com/premium/manage",
+   "plans": [
+    {
+     "name": "Career",
+     "period": "monthly",
+     "prices": {
+      "USD": "39.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom Workplace Pro",
+   "category": "software",
+   "aliases": [
+    "zoom workplace pro",
+    "zoom"
+   ],
+   "manageURL": "https://zoom.us/billing",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "15.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "slack",
+   "name": "Slack Pro",
+   "category": "software",
+   "aliases": [
+    "slack pro",
+    "slack"
+   ],
+   "plans": [
+    {
+     "name": "Per user",
+     "period": "monthly",
+     "prices": {
+      "USD": "8.75"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cleanmymac",
+   "name": "CleanMyMac",
+   "category": "software",
+   "aliases": [
+    "cleanmymac"
+   ],
+   "plans": [
+    {
+     "name": "Yearly",
+     "period": "yearly",
+     "prices": {
+      "USD": "39.95"
+     }
+    }
+   ]
+  },
+  {
+   "id": "xbox-game-pass",
+   "name": "Xbox Game Pass",
+   "category": "games",
+   "aliases": [
+    "xbox game pass",
+    "game pass",
+    "xbox"
+   ],
+   "manageURL": "https://account.microsoft.com/services",
+   "plans": [
+    {
+     "name": "Ultimate",
+     "period": "monthly",
+     "prices": {
+      "USD": "29.99",
+      "GBP": "22.99",
+      "EUR": "26.99"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "14.99"
+     }
+    },
+    {
+     "name": "PC",
+     "period": "monthly",
+     "prices": {
+      "USD": "16.49"
+     }
+    }
+   ]
+  },
+  {
+   "id": "playstation-plus",
+   "name": "PlayStation Plus",
+   "category": "games",
+   "aliases": [
+    "playstation plus",
+    "ps plus",
+    "playstation"
+   ],
+   "manageURL": "https://www.playstation.com/acct/management",
+   "plans": [
+    {
+     "name": "Essential",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99",
+      "GBP": "6.99",
+      "EUR": "8.99"
+     }
+    },
+    {
+     "name": "Extra",
+     "period": "monthly",
+     "prices": {
+      "USD": "14.99",
+      "GBP": "10.99",
+      "EUR": "13.99"
+     }
+    },
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "17.99",
+      "GBP": "13.49",
+      "EUR": "16.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nintendo-switch-online",
+   "name": "Nintendo Switch Online",
+   "category": "games",
+   "aliases": [
+    "nintendo switch online",
+    "nintendo"
+   ],
+   "plans": [
+    {
+     "name": "Individual",
+     "period": "yearly",
+     "prices": {
+      "USD": "19.99",
+      "GBP": "17.99",
+      "EUR": "19.99"
+     }
+    },
+    {
+     "name": "Expansion Pack",
+     "period": "yearly",
+     "prices": {
+      "USD": "49.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apple-arcade",
+   "name": "Apple Arcade",
+   "category": "games",
+   "aliases": [
+    "apple arcade"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "6.99",
+      "GBP": "6.99",
+      "EUR": "6.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ea-play",
+   "name": "EA Play",
+   "category": "games",
+   "aliases": [
+    "ea play"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.99"
+     }
+    },
+    {
+     "name": "Pro",
+     "period": "monthly",
+     "prices": {
+      "USD": "16.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ubisoft-plus",
+   "name": "Ubisoft+",
+   "category": "games",
+   "aliases": [
+    "ubisoft+",
+    "ubisoft"
+   ],
+   "plans": [
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "17.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "google-play-pass",
+   "name": "Google Play Pass",
+   "category": "games",
+   "aliases": [
+    "google play pass"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "4.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "discord-nitro",
+   "name": "Discord Nitro",
+   "category": "games",
+   "aliases": [
+    "discord nitro",
+    "discord",
+    "nitro"
+   ],
+   "manageURL": "https://discord.com/settings/subscriptions",
+   "plans": [
+    {
+     "name": "Nitro",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    },
+    {
+     "name": "Nitro Basic",
+     "period": "monthly",
+     "prices": {
+      "USD": "2.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "geforce-now",
+   "name": "GeForce NOW",
+   "category": "games",
+   "aliases": [
+    "geforce now"
+   ],
+   "plans": [
+    {
+     "name": "Performance",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    },
+    {
+     "name": "Ultimate",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nytimes",
+   "name": "The New York Times",
+   "category": "news",
+   "aliases": [
+    "the new york times",
+    "new york times",
+    "nytimes",
+    "nyt"
+   ],
+   "manageURL": "https://myaccount.nytimes.com",
+   "plans": [
+    {
+     "name": "Digital",
+     "period": "monthly",
+     "prices": {
+      "USD": "25.00"
+     }
+    },
+    {
+     "name": "All Access",
+     "period": "monthly",
+     "prices": {
+      "USD": "25.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "wsj",
+   "name": "The Wall Street Journal",
+   "category": "news",
+   "aliases": [
+    "the wall street journal",
+    "wall street journal",
+    "wsj"
+   ],
+   "plans": [
+    {
+     "name": "Digital",
+     "period": "monthly",
+     "prices": {
+      "USD": "38.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "washington-post",
+   "name": "The Washington Post",
+   "category": "news",
+   "aliases": [
+    "the washington post",
+    "washington post"
+   ],
+   "plans": [
+    {
+     "name": "Digital",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "economist",
+   "name": "The Economist",
+   "category": "news",
+   "aliases": [
+    "the economist",
+    "economist"
+   ],
+   "plans": [
+    {
+     "name": "Digital",
+     "period": "monthly",
+     "prices": {
+      "USD": "22.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "financial-times",
+   "name": "Financial Times",
+   "category": "news",
+   "aliases": [
+    "financial times",
+    "ft"
+   ],
+   "plans": [
+    {
+     "name": "Standard Digital",
+     "period": "monthly",
+     "prices": {
+      "USD": "45.00",
+      "GBP": "35.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bloomberg",
+   "name": "Bloomberg",
+   "category": "news",
+   "aliases": [
+    "bloomberg"
+   ],
+   "plans": [
+    {
+     "name": "Digital",
+     "period": "monthly",
+     "prices": {
+      "USD": "34.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-athletic",
+   "name": "The Athletic",
+   "category": "news",
+   "aliases": [
+    "the athletic",
+    "athletic"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apple-news",
+   "name": "Apple News+",
+   "category": "news",
+   "aliases": [
+    "apple news+",
+    "apple news"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99",
+      "GBP": "12.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "name": "Medium",
+   "category": "news",
+   "aliases": [
+    "medium"
+   ],
+   "manageURL": "https://medium.com/me/settings/membership",
+   "plans": [
+    {
+     "name": "Member",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guardian",
+   "name": "The Guardian",
+   "category": "news",
+   "aliases": [
+    "the guardian",
+    "guardian"
+   ],
+   "manageURL": "https://manage.theguardian.com",
+   "plans": [
+    {
+     "name": "All-access digital",
+     "period": "monthly",
+     "prices": {
+      "GBP": "12.00",
+      "USD": "15.00",
+      "EUR": "15.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "substack",
+   "name": "Substack",
+   "category": "news",
+   "aliases": [
+    "substack"
+   ],
+   "manageURL": "https://substack.com/account",
+   "plans": [
+    {
+     "name": "Paid newsletter",
+     "period": "monthly",
+     "prices": {
+      "USD": "8.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "strava",
+   "name": "Strava",
+   "category": "fitness",
+   "aliases": [
+    "strava"
+   ],
+   "manageURL": "https://www.strava.com/account",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "11.99",
+      "GBP": "8.99",
+      "EUR": "10.99"
+     }
+    },
+    {
+     "name": "Yearly",
+     "period": "yearly",
+     "prices": {
+      "USD": "79.99",
+      "GBP": "59.99",
+      "EUR": "74.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "apple-fitness",
+   "name": "Apple Fitness+",
+   "category": "fitness",
+   "aliases": [
+    "apple fitness+",
+    "fitness+"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99",
+      "GBP": "9.99",
+      "EUR": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "peloton",
+   "name": "Peloton App",
+   "category": "fitness",
+   "aliases": [
+    "peloton app",
+    "peloton"
+   ],
+   "manageURL": "https://members.onepeloton.com/preferences/subscriptions",
+   "plans": [
+    {
+     "name": "App One",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99"
+     }
+    },
+    {
+     "name": "App+",
+     "period": "monthly",
+     "prices": {
+      "USD": "24.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fitbit",
+   "name": "Fitbit Premium",
+   "category": "fitness",
+   "aliases": [
+    "fitbit premium",
+    "fitbit"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "whoop",
+   "name": "WHOOP",
+   "category": "fitness",
+   "aliases": [
+    "whoop"
+   ],
+   "plans": [
+    {
+     "name": "One",
+     "period": "yearly",
+     "prices": {
+      "USD": "199.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oura",
+   "name": "Oura Membership",
+   "category": "fitness",
+   "aliases": [
+    "oura membership",
+    "oura"
+   ],
+   "manageURL": "https://membership.ouraring.com",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.99",
+      "GBP": "5.99",
+      "EUR": "5.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "myfitnesspal",
+   "name": "MyFitnessPal Premium",
+   "category": "fitness",
+   "aliases": [
+    "myfitnesspal premium",
+    "myfitnesspal"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "19.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "headspace",
+   "name": "Headspace",
+   "category": "fitness",
+   "aliases": [
+    "headspace"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.99"
+     }
+    },
+    {
+     "name": "Yearly",
+     "period": "yearly",
+     "prices": {
+      "USD": "69.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "calm",
+   "name": "Calm",
+   "category": "fitness",
+   "aliases": [
+    "calm"
+   ],
+   "plans": [
+    {
+     "name": "Yearly",
+     "period": "yearly",
+     "prices": {
+      "USD": "69.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "garmin-connect",
+   "name": "Garmin Connect+",
+   "category": "fitness",
+   "aliases": [
+    "garmin connect+",
+    "garmin"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "6.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "amazon-prime",
+   "name": "Amazon Prime",
+   "category": "other",
+   "aliases": [
+    "amazon prime",
+    "prime"
+   ],
+   "manageURL": "https://www.amazon.com/gp/primecentral",
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "14.99",
+      "GBP": "8.99",
+      "EUR": "8.99"
+     }
+    },
+    {
+     "name": "Yearly",
+     "period": "yearly",
+     "prices": {
+      "USD": "139.00",
+      "GBP": "95.00",
+      "EUR": "89.90"
+     }
+    }
+   ]
+  },
+  {
+   "id": "walmart-plus",
+   "name": "Walmart+",
+   "category": "other",
+   "aliases": [
+    "walmart+"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "12.95"
+     }
+    }
+   ]
+  },
+  {
+   "id": "costco",
+   "name": "Costco Membership",
+   "category": "other",
+   "aliases": [
+    "costco membership",
+    "costco"
+   ],
+   "plans": [
+    {
+     "name": "Gold Star",
+     "period": "yearly",
+     "prices": {
+      "USD": "65.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "uber-one",
+   "name": "Uber One",
+   "category": "other",
+   "aliases": [
+    "uber one",
+    "uber"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dashpass",
+   "name": "DashPass",
+   "category": "other",
+   "aliases": [
+    "dashpass",
+    "doordash"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "instacart-plus",
+   "name": "Instacart+",
+   "category": "other",
+   "aliases": [
+    "instacart+",
+    "instacart"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "9.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "x-premium",
+   "name": "X Premium",
+   "category": "other",
+   "aliases": [
+    "x premium",
+    "twitter"
+   ],
+   "plans": [
+    {
+     "name": "Premium",
+     "period": "monthly",
+     "prices": {
+      "USD": "8.00"
+     }
+    }
+   ]
+  },
+  {
+   "id": "telegram-premium",
+   "name": "Telegram Premium",
+   "category": "other",
+   "aliases": [
+    "telegram premium",
+    "telegram"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "4.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "snapchat-plus",
+   "name": "Snapchat+",
+   "category": "other",
+   "aliases": [
+    "snapchat+",
+    "snapchat"
+   ],
+   "plans": [
+    {
+     "name": "Monthly",
+     "period": "monthly",
+     "prices": {
+      "USD": "3.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tinder",
+   "name": "Tinder",
+   "category": "other",
+   "aliases": [
+    "tinder"
+   ],
+   "plans": [
+    {
+     "name": "Gold",
+     "period": "monthly",
+     "prices": {
+      "USD": "24.99"
+     }
+    }
+   ]
+  },
+  {
+   "id": "patreon",
+   "name": "Patreon",
+   "category": "other",
+   "aliases": [
+    "patreon"
+   ],
+   "manageURL": "https://www.patreon.com/settings/memberships",
+   "plans": [
+    {
+     "name": "Membership",
+     "period": "monthly",
+     "prices": {
+      "USD": "5.00"
+     }
+    }
+   ]
+  }
+ ]
+}
