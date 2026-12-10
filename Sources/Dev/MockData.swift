@@ -70,6 +70,30 @@ enum MockData {
         ]
     }
 
+    /// One-time purchases over the last few months, in two currencies.
+    static func purchases(now: Date = .now, calendar: Calendar = .current) -> [OneTimePurchase] {
+        func date(_ daysAgo: Int) -> Date {
+            let start = calendar.startOfDay(for: now)
+            let day = calendar.date(byAdding: .day, value: -daysAgo, to: start) ?? start
+            return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
+        }
+        func make(_ n: Int, _ name: String, _ app: String, _ price: String, _ currency: String = "USD", daysAgo: Int, note: String = "") -> OneTimePurchase {
+            OneTimePurchase(
+                id: id(200 + n), name: name, app: app,
+                price: Decimal(string: price, locale: Locale(identifier: "en_US_POSIX")) ?? 0,
+                currency: currency, date: date(daysAgo), note: note
+            )
+        }
+        return [
+            make(1, "500 gems", "Clash Royale", "4.99", daysAgo: 0),
+            make(2, "Lifetime unlock", "Halide", "59.99", daysAgo: 3),
+            make(3, "Sticker pack", "Telegram", "1.99", daysAgo: 9),
+            make(4, "Season pass", "Genshin Impact", "9.99", daysAgo: 35, note: "Bought for Misha"),
+            make(5, "Remove ads", "Sudoku", "2.99", "EUR", daysAgo: 41),
+            make(6, "Pro version", "Things 3", "9.99", daysAgo: 80),
+        ]
+    }
+
     /// Fills an empty repository with the whole dataset.
     @MainActor
     static func populate(_ repository: any RenewRepository, now: Date = .now, calendar: Calendar = .current) throws {
@@ -77,6 +101,7 @@ enum MockData {
         for group in groups { try repository.upsert(group) }
         for member in members { try repository.upsert(member) }
         for subscription in subscriptions(now: now, calendar: calendar) { try repository.upsert(subscription) }
+        for purchase in purchases(now: now, calendar: calendar) { try repository.upsert(purchase) }
     }
 }
 #endif

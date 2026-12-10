@@ -162,6 +162,8 @@ struct SidebarDestinationView: View {
         NavigationStack {
             Group {
                 switch destination {
+                case .purchases:
+                    PurchasesView()
                 case .archive:
                     ArchiveView()
                 case .reminders:

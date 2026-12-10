@@ -16,6 +16,9 @@ private final class FailingRepository: RenewRepository {
     func members() throws -> [Member] { [] }
     func groups() throws -> [SubscriptionGroup] { [] }
     func profile() throws -> UserProfile { UserProfile(displayName: "Me") }
+    func purchases() throws -> [OneTimePurchase] { [] }
+    func upsert(_ purchase: OneTimePurchase) throws { throw Boom() }
+    func deletePurchase(id: OneTimePurchase.ID) throws { throw Boom() }
     func upsert(_ subscription: Subscription) throws { throw Boom() }
     func deleteSubscription(id: Subscription.ID) throws { throw Boom() }
     func upsert(_ member: Member) throws { throw Boom() }

@@ -11,6 +11,8 @@ protocol RenewRepository: AnyObject {
     func members() throws -> [Member]
     func groups() throws -> [SubscriptionGroup]
     func profile() throws -> UserProfile
+    /// One-time purchases, newest first.
+    func purchases() throws -> [OneTimePurchase]
 
     /// Inserts a new subscription or replaces the one with the same `id`.
     func upsert(_ subscription: Subscription) throws
@@ -21,6 +23,10 @@ protocol RenewRepository: AnyObject {
 
     func upsert(_ group: SubscriptionGroup) throws
     func deleteGroup(id: SubscriptionGroup.ID) throws
+
+    /// Inserts a new purchase or replaces the one with the same `id`.
+    func upsert(_ purchase: OneTimePurchase) throws
+    func deletePurchase(id: OneTimePurchase.ID) throws
 
     func save(_ profile: UserProfile) throws
 

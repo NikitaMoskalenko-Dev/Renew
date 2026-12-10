@@ -41,6 +41,14 @@ final class SwiftDataRenewRepository: RenewRepository {
         return try context.fetch(descriptor).map(\.domain)
     }
 
+    func purchases() throws -> [OneTimePurchase] {
+        let descriptor = FetchDescriptor<PurchaseRecord>(
+            predicate: #Predicate { $0.deletedAt == nil },
+            sortBy: [SortDescriptor(\.date, order: .reverse), SortDescriptor(\.createdAt, order: .reverse)]
+        )
+        return try context.fetch(descriptor).map(\.domain)
+    }
+
     func profile() throws -> UserProfile {
         let record = try context.fetch(FetchDescriptor<ProfileRecord>()).first
         return UserProfile(displayName: record?.displayName ?? String(localized: "Me"))
@@ -93,6 +101,21 @@ final class SwiftDataRenewRepository: RenewRepository {
         try context.save()
     }
 
+    func upsert(_ purchase: OneTimePurchase) throws {
+        let existing = try purchaseRecord(purchase.id)
+        let stamp = now()
+        let record = SyncRecord(purchase, createdAt: existing?.createdAt ?? stamp, updatedAt: stamp)
+        try write(record, over: existing)
+    }
+
+    func deletePurchase(id: OneTimePurchase.ID) throws {
+        guard let existing = try purchaseRecord(id), existing.deletedAt == nil else { return }
+        let stamp = now()
+        existing.deletedAt = stamp
+        existing.updatedAt = stamp
+        try context.save()
+    }
+
     func save(_ profile: UserProfile) throws {
         if let existing = try context.fetch(FetchDescriptor<ProfileRecord>()).first {
             existing.displayName = profile.displayName
@@ -110,6 +133,7 @@ final class SwiftDataRenewRepository: RenewRepository {
         var all = try context.fetch(FetchDescriptor<GroupRecord>()).map(\.syncRecord)
         all += try context.fetch(FetchDescriptor<MemberRecord>()).map(\.syncRecord)
         all += try context.fetch(FetchDescriptor<SubscriptionRecord>()).map(\.syncRecord)
+        all += try context.fetch(FetchDescriptor<PurchaseRecord>()).map(\.syncRecord)
         return all
             .filter { date == nil || $0.updatedAt > date! }
             .sorted { ($0.updatedAt, $0.id.uuidString) < ($1.updatedAt, $1.id.uuidString) }
@@ -133,6 +157,11 @@ final class SwiftDataRenewRepository: RenewRepository {
                 if existing == nil || record.wins(over: (existing!.updatedAt, existing!.deletedAt)) {
                     try write(record, over: existing, save: false)
                 }
+            case .purchase:
+                let existing = try purchaseRecord(record.id)
+                if existing == nil || record.wins(over: (existing!.updatedAt, existing!.deletedAt)) {
+                    try write(record, over: existing, save: false)
+                }
             }
         }
         try context.save()
@@ -150,6 +179,17 @@ final class SwiftDataRenewRepository: RenewRepository {
 
     private func groupRecord(_ id: UUID) throws -> GroupRecord? {
         try context.fetch(FetchDescriptor<GroupRecord>(predicate: #Predicate { $0.id == id })).first
+    }
+
+    private func purchaseRecord(_ id: UUID) throws -> PurchaseRecord? {
+        try context.fetch(FetchDescriptor<PurchaseRecord>(predicate: #Predicate { $0.id == id })).first
+    }
+
+    private func write(_ record: SyncRecord, over existing: PurchaseRecord?, save: Bool = true) throws {
+        let row = existing ?? PurchaseRecord()
+        row.write(record)
+        if existing == nil { context.insert(row) }
+        if save { try context.save() }
     }
 
     private func write(_ record: SyncRecord, over existing: SubscriptionRecord?, save: Bool = true) throws {

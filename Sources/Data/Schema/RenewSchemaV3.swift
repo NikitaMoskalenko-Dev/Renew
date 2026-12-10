@@ -70,8 +70,3 @@ enum RenewSchemaV3: VersionedSchema {
         init() {}
     }
 }
-
-typealias SubscriptionRecord = RenewSchemaV3.SubscriptionRecord
-typealias MemberRecord = RenewSchemaV3.MemberRecord
-typealias GroupRecord = RenewSchemaV3.GroupRecord
-typealias ProfileRecord = RenewSchemaV3.ProfileRecord

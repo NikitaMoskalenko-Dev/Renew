@@ -11,7 +11,7 @@ struct SyncRecord: Codable, Hashable, Sendable, Identifiable {
     static let currentVersion = 1
 
     enum Kind: String, Codable, Sendable {
-        case group, member, subscription
+        case group, member, subscription, purchase
     }
 
     var version: Int = SyncRecord.currentVersion
@@ -26,6 +26,7 @@ struct SyncRecord: Codable, Hashable, Sendable, Identifiable {
     var group: GroupPayload?
     var member: MemberPayload?
     var subscription: SubscriptionPayload?
+    var purchase: PurchasePayload?
 
     var isDeleted: Bool { deletedAt != nil }
 
@@ -60,6 +61,16 @@ struct SyncRecord: Codable, Hashable, Sendable, Identifiable {
         var catalogID: String?
     }
 
+    struct PurchasePayload: Codable, Hashable, Sendable {
+        var name: String
+        var app: String
+        /// Locale-independent decimal text such as "4.99".
+        var priceText: String
+        var currency: String
+        var date: Date
+        var note: String
+    }
+
     /// True when this record carries the payload its `kind` promises and this app can read its version.
     var isReadable: Bool {
         guard version <= Self.currentVersion else { return false }
@@ -67,6 +78,7 @@ struct SyncRecord: Codable, Hashable, Sendable, Identifiable {
         case .group: return group != nil
         case .member: return member != nil
         case .subscription: return subscription != nil
+        case .purchase: return purchase != nil
         }
     }
 }
@@ -111,6 +123,30 @@ extension SyncRecord {
                 catalogID: subscription.catalogID
             )
         )
+    }
+
+    init(_ purchase: OneTimePurchase, createdAt: Date, updatedAt: Date, deletedAt: Date? = nil) {
+        self.init(
+            kind: .purchase, id: purchase.id, createdAt: createdAt, updatedAt: updatedAt, deletedAt: deletedAt,
+            purchase: PurchasePayload(
+                name: purchase.name,
+                app: purchase.app,
+                priceText: (purchase.price as NSDecimalNumber).stringValue,
+                currency: purchase.currency,
+                date: purchase.date,
+                note: purchase.note
+            )
+        )
+    }
+
+    var purchaseValue: OneTimePurchase? {
+        purchase.map {
+            OneTimePurchase(
+                id: id, name: $0.name, app: $0.app,
+                price: Decimal(string: $0.priceText, locale: posix) ?? 0,
+                currency: $0.currency, date: $0.date, note: $0.note
+            )
+        }
     }
 
     var groupValue: SubscriptionGroup? {

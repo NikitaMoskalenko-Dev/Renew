@@ -84,3 +84,30 @@ extension GroupRecord {
 
     var domain: SubscriptionGroup { SubscriptionGroup(id: id, name: name) }
 }
+
+extension PurchaseRecord {
+    func write(_ record: SyncRecord) {
+        guard let payload = record.purchase else { return }
+        id = record.id
+        createdAt = record.createdAt
+        updatedAt = record.updatedAt
+        deletedAt = record.deletedAt
+        name = payload.name
+        app = payload.app
+        priceText = payload.priceText
+        currency = payload.currency
+        date = payload.date
+        note = payload.note
+    }
+
+    var syncRecord: SyncRecord {
+        SyncRecord(
+            kind: .purchase, id: id, createdAt: createdAt, updatedAt: updatedAt, deletedAt: deletedAt,
+            purchase: SyncRecord.PurchasePayload(
+                name: name, app: app, priceText: priceText, currency: currency, date: date, note: note
+            )
+        )
+    }
+
+    var domain: OneTimePurchase { syncRecord.purchaseValue ?? OneTimePurchase(name: name, price: 0, date: date) }
+}

@@ -1,8 +1,11 @@
 import ProjectDescription
 
 // Change these before the first upload to App Store Connect.
-let bundleID = "com.example.renew"
+let bundleID = "com.renew.dev"
 let developmentTeam = "7USD4UF8Y2"
+/// iCloud sync needs a paid Apple Developer Program team: a free Personal Team cannot sign iCloud or Push.
+/// Off: the app keeps its data on the device only. Turn on after switching `developmentTeam` to a paid team.
+let iCloudSync = false
 
 let appGroup = "group.\(bundleID)"
 let cloudContainer = "iCloud.\(bundleID)"
@@ -60,15 +63,17 @@ let project = Project(
                 "CFBundleShortVersionString": .string(version),
                 "CFBundleVersion": .string(build),
                 "RenewAppGroup": .string(appGroup),
+                "UILaunchScreen": [:],
+                "ITSAppUsesNonExemptEncryption": false,
+                "RenewCloudSync": .boolean(iCloudSync),
+            ].merging(iCloudSync ? [
                 "RenewCloudContainer": .string(cloudContainer),
                 // CloudKit pushes wake the app to fetch changes from other devices.
                 "UIBackgroundModes": ["remote-notification"],
-                "UILaunchScreen": [:],
-                "ITSAppUsesNonExemptEncryption": false,
-            ]),
+            ] : [:]) { $1 }),
             sources: ["Sources/**"],
             resources: ["Resources/**"],
-            entitlements: "Entitlements/RenewApp.entitlements",
+            entitlements: iCloudSync ? "Entitlements/RenewApp.entitlements" : "Entitlements/Renew.entitlements",
             dependencies: [.target(name: "RenewWidgets"), .target(name: "RenewShare")],
             settings: Settings(base: signing.merging([
                 "SWIFT_EMIT_LOC_STRINGS": "YES",

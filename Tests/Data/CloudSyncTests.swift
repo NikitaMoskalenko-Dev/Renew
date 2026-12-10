@@ -14,7 +14,12 @@ struct CloudSyncTests {
     }
 
     @Test func theAppKnowsItsCloudContainer() {
-        #expect(CloudSync.containerIdentifier?.hasPrefix("iCloud.") == true)
+        // Builds signed by a free team have no iCloud (`iCloudSync` in Project.swift), so no container either.
+        if Bundle.main.object(forInfoDictionaryKey: "RenewCloudSync") as? Bool == false {
+            #expect(CloudSync.containerIdentifier == nil)
+        } else {
+            #expect(CloudSync.containerIdentifier?.hasPrefix("iCloud.") == true)
+        }
     }
 
     @Test func remoteChangesReloadOnceAfterABurst() async throws {

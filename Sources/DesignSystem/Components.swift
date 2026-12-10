@@ -9,12 +9,23 @@ struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.renewHeadline)
             .foregroundStyle(isEnabled ? Color.renew.textOnAccent : Color.renew.textDisabled)
-            .frame(maxWidth: .infinity, minHeight: 50)
+            .renewButtonLayout()
             .background(
                 RoundedRectangle(cornerRadius: Radius.lg, style: .continuous)
                     .fill(isEnabled ? Color.renew.accent : Color.renew.bgFill)
             )
             .opacity(configuration.isPressed ? 0.85 : 1)
+    }
+}
+
+extension View {
+    /// Full-width 50pt button body. The side padding keeps long or translated titles (and title + price rows)
+    /// off the rounded edges; long titles wrap to a second line instead of touching them.
+    fileprivate func renewButtonLayout() -> some View {
+        multilineTextAlignment(.center)
+            .padding(.horizontal, Spacing.lg)
+            .padding(.vertical, Spacing.sm)
+            .frame(maxWidth: .infinity, minHeight: 50)
     }
 }
 
@@ -28,7 +39,7 @@ struct SecondaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.renewHeadline)
             .foregroundStyle(Color.renew.accent)
-            .frame(maxWidth: .infinity, minHeight: 50)
+            .renewButtonLayout()
             .background(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).fill(Color.renew.accentSubtle))
             .opacity(configuration.isPressed ? 0.85 : 1)
     }
@@ -40,7 +51,7 @@ struct DestructiveButtonStyle: ButtonStyle {
         configuration.label
             .font(.renewHeadline)
             .foregroundStyle(Color.renew.danger)
-            .frame(maxWidth: .infinity, minHeight: 50)
+            .renewButtonLayout()
             .background(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).fill(Color.renew.dangerSubtle))
             .opacity(configuration.isPressed ? 0.85 : 1)
     }

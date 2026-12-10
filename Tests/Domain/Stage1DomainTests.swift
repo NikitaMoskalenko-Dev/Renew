@@ -137,6 +137,13 @@ struct CatalogTests {
         #expect(catalog.service(id: "apple-tv")?.plans[0].price(in: "EUR") == nil)
     }
 
+    @Test func groupsServicesByCategoryAlphabetically() {
+        #expect(catalog.services(in: .other).map(\.id) == ["odd"])
+        #expect(catalog.services(in: .music).isEmpty)
+        let all = SubscriptionCategory.allCases.flatMap { catalog.services(in: $0) }
+        #expect(all.count == catalog.services.count)
+    }
+
     @Test func matchesNamesByWholeAlias() {
         #expect(catalog.service(matching: "Apple TV+")?.id == "apple-tv")
         #expect(catalog.service(matching: "My Apple One plan")?.id == "apple-one")

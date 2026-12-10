@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// "From the catalog": pick a service, then a plan; the form opens filled in.
+/// "From the catalog": pick a category, then a service, then a plan; the form opens filled in.
+/// Searching skips the categories and lists matching services from all of them.
 struct CatalogPickerView: View {
     let catalog: ServiceCatalog
     let onFinish: () -> Void
@@ -8,20 +9,44 @@ struct CatalogPickerView: View {
     @State private var query = ""
 
     var body: some View {
-        let results = catalog.search(query)
-        List {
+        Group {
             if query.isEmpty {
+                categoryGrid
+            } else {
+                searchResults
+            }
+        }
+        .background(Color.renew.bgScreen.ignoresSafeArea())
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search services")
+        .navigationTitle("Catalog")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var categoryGrid: some View {
+        let columns = [GridItem(.flexible(), spacing: Spacing.md), GridItem(.flexible(), spacing: Spacing.md)]
+        return ScrollView {
+            LazyVGrid(columns: columns, spacing: Spacing.md) {
                 ForEach(SubscriptionCategory.allCases) { category in
-                    let services = results.filter { $0.category == category }
+                    let services = catalog.services(in: category)
                     if !services.isEmpty {
-                        Section(category.title) {
-                            ForEach(services) { row($0) }
+                        NavigationLink {
+                            CatalogCategoryView(category: category, services: services, onFinish: onFinish)
+                        } label: {
+                            CategoryTile(category: category, count: services.count)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
-            } else {
-                ForEach(results) { row($0) }
             }
+            .padding(.horizontal, Spacing.lg)
+            .padding(.vertical, Spacing.md)
+        }
+    }
+
+    private var searchResults: some View {
+        let results = catalog.search(query)
+        return List {
+            ForEach(results) { CatalogServiceRow(service: $0, onFinish: onFinish) }
         }
         .overlay {
             if results.isEmpty {
@@ -36,12 +61,69 @@ struct CatalogPickerView: View {
                 }
             }
         }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search services")
-        .navigationTitle("Catalog")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func row(_ service: CatalogService) -> some View {
+    private func manualViewModel(named name: String) -> ManualSubscriptionViewModel {
+        let viewModel = ManualSubscriptionViewModel(store: store)
+        viewModel.name = name.trimmingCharacters(in: .whitespaces)
+        return viewModel
+    }
+}
+
+/// One category in the two-column grid: its icon, name and how many services it has.
+private struct CategoryTile: View {
+    let category: SubscriptionCategory
+    let count: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Image(systemName: category.symbol)
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(Color.renew.textOnAccent)
+                .frame(width: 44, height: 44)
+                .background(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).fill(category.color))
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(category.title)
+                    .font(.renewHeadline)
+                    .foregroundStyle(Color.renew.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Text("\(count) services")
+                    .font(.renewFootnote)
+                    .foregroundStyle(Color.renew.textSecondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Spacing.lg)
+        .renewCard()
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// The services of one category, alphabetical.
+private struct CatalogCategoryView: View {
+    let category: SubscriptionCategory
+    let services: [CatalogService]
+    let onFinish: () -> Void
+
+    var body: some View {
+        List {
+            ForEach(services) { CatalogServiceRow(service: $0, onFinish: onFinish) }
+        }
+        .navigationTitle(category.title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// A service; opens its plans, or the form straight away when it has only one.
+private struct CatalogServiceRow: View {
+    let service: CatalogService
+    let onFinish: () -> Void
+    @Environment(AppStore.self) private var store
+
+    var body: some View {
         NavigationLink {
             if service.plans.count > 1 {
                 CatalogPlanPicker(service: service, onFinish: onFinish)
@@ -59,12 +141,6 @@ struct CatalogPickerView: View {
                     .foregroundStyle(Color.renew.textPrimary)
             }
         }
-    }
-
-    private func manualViewModel(named name: String) -> ManualSubscriptionViewModel {
-        let viewModel = ManualSubscriptionViewModel(store: store)
-        viewModel.name = name.trimmingCharacters(in: .whitespaces)
-        return viewModel
     }
 }
 

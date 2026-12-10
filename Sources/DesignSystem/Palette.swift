@@ -72,4 +72,18 @@ extension SubscriptionCategory {
         case .other: Color.renew.categoryOther
         }
     }
+
+    /// SF Symbol for the category tiles in the catalog.
+    var symbol: String {
+        switch self {
+        case .video: "play.tv.fill"
+        case .music: "music.note"
+        case .cloud: "icloud.fill"
+        case .software: "app.badge.fill"
+        case .games: "gamecontroller.fill"
+        case .news: "newspaper.fill"
+        case .fitness: "figure.run"
+        case .other: "square.grid.2x2.fill"
+        }
+    }
 }

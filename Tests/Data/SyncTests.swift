@@ -361,7 +361,7 @@ struct MigrationTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: RenewSchemaV3.self)
+        let schema = Schema(versionedSchema: RenewSchemaV4.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: RenewMigrationPlan.self,
             configurations: ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
@@ -399,7 +399,7 @@ struct MigrationTests {
             try container.mainContext.save()
         }
 
-        let schema = Schema(versionedSchema: RenewSchemaV3.self)
+        let schema = Schema(versionedSchema: RenewSchemaV4.self)
         let container = try ModelContainer(
             for: schema, migrationPlan: RenewMigrationPlan.self,
             configurations: ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
@@ -411,6 +411,32 @@ struct MigrationTests {
         #expect(subscription.note.isEmpty)
         #expect(subscription.manageURL.isEmpty)
         #expect(subscription.catalogID == nil)
+    }
+
+    @Test func aVersionThreeStoreKeepsItsSubscriptionsAndHasNoPurchases() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("renew-migration-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("renew.store")
+
+        do {
+            let schema = Schema(versionedSchema: RenewSchemaV3.self)
+            let container = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none))
+            let sub = RenewSchemaV3.SubscriptionRecord()
+            sub.name = "Spotify"
+            sub.priceText = "11.99"
+            container.mainContext.insert(sub)
+            try container.mainContext.save()
+        }
+
+        let schema = Schema(versionedSchema: RenewSchemaV4.self)
+        let container = try ModelContainer(
+            for: schema, migrationPlan: RenewMigrationPlan.self,
+            configurations: ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
+        )
+        let repository = SwiftDataRenewRepository(context: container.mainContext)
+        #expect(try repository.subscriptions().map(\.name) == ["Spotify"])
+        #expect(try repository.purchases().isEmpty)
     }
 
     @Test func newFieldsSurviveAStoreRoundTrip() throws {

@@ -84,6 +84,11 @@ struct ServiceCatalog: Sendable {
             .max { ($0.aliases.map(\.count).max() ?? 0) < ($1.aliases.map(\.count).max() ?? 0) }
     }
 
+    /// The services of one category, alphabetical.
+    func services(in category: SubscriptionCategory) -> [CatalogService] {
+        search("").filter { $0.category == category }
+    }
+
     /// Search by name or alias, alphabetical.
     func search(_ query: String) -> [CatalogService] {
         let trimmed = query.trimmingCharacters(in: .whitespaces).lowercased()

@@ -4,11 +4,11 @@ import SwiftData
 /// Add each new `RenewSchemaVn` to `schemas` and describe how to get there in `stages`.
 enum RenewMigrationPlan: SchemaMigrationPlan {
     static var schemas: [any VersionedSchema.Type] {
-        [RenewSchemaV1.self, RenewSchemaV2.self, RenewSchemaV3.self]
+        [RenewSchemaV1.self, RenewSchemaV2.self, RenewSchemaV3.self, RenewSchemaV4.self]
     }
 
     static var stages: [MigrationStage] {
-        [v1ToV2, v2ToV3]
+        [v1ToV2, v2ToV3, v3ToV4]
     }
 
     /// V2 only adds optional or defaulted properties, so the store upgrades itself. Afterwards, rows written
@@ -34,5 +34,10 @@ enum RenewMigrationPlan: SchemaMigrationPlan {
     /// V3 only adds optional or defaulted subscription fields.
     private static var v2ToV3: MigrationStage {
         .lightweight(fromVersion: RenewSchemaV2.self, toVersion: RenewSchemaV3.self)
+    }
+
+    /// V4 only adds the purchases table.
+    private static var v3ToV4: MigrationStage {
+        .lightweight(fromVersion: RenewSchemaV3.self, toVersion: RenewSchemaV4.self)
     }
 }

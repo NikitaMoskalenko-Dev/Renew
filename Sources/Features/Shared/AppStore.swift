@@ -18,6 +18,8 @@ struct SubscriptionListItem: Identifiable, Hashable, Sendable {
 @Observable
 final class AppStore {
     private(set) var subscriptions: [Subscription] = []
+    /// One-time purchases, newest first. Kept apart from subscriptions and their totals.
+    private(set) var purchases: [OneTimePurchase] = []
     /// Everything stored, before the plan's limits are applied.
     private var allGroups: [SubscriptionGroup] = []
     private var allMembers: [Member] = []
@@ -193,6 +195,7 @@ final class AppStore {
             allGroups = try repository.groups()
             allMembers = try repository.members()
             profile = try repository.profile()
+            purchases = try repository.purchases()
         } catch {
             lastError = error.localizedDescription
         }
@@ -339,6 +342,29 @@ final class AppStore {
         var updated = subscription
         updated.memberID = payer.flatMap { $0.groupID == group.id ? $0.id : nil }
         perform { try repository.upsert(updated) }
+    }
+
+    // MARK: One-time purchases
+
+    /// "12.99 $ + 3.00 €" spent on purchases dated this month (or this year, with `.year`).
+    func purchaseTotalText(in component: Calendar.Component, now: Date = .now, calendar: Calendar = .current) -> String {
+        SubscriptionStats.totalsText(
+            PurchaseStats.totals(purchases, in: component, of: now, primary: currency, calendar: calendar), primary: currency
+        )
+    }
+
+    func purchase(id: OneTimePurchase.ID) -> OneTimePurchase? {
+        purchases.first { $0.id == id }
+    }
+
+    /// Adds a purchase or saves changes to an existing one. Purchases have no free-plan limit.
+    @discardableResult
+    func save(_ purchase: OneTimePurchase) -> Bool {
+        perform { try repository.upsert(purchase) }
+    }
+
+    func delete(_ purchase: OneTimePurchase) {
+        perform { try repository.deletePurchase(id: purchase.id) }
     }
 
     func rename(to displayName: String) {

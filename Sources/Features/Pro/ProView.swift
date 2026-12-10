@@ -128,6 +128,7 @@ struct ProView: View {
                         Text(note).font(.renewCaption)
                     }
                 }
+                .multilineTextAlignment(.leading)
                 Spacer()
                 if busyProductID == product.id {
                     ProgressView()

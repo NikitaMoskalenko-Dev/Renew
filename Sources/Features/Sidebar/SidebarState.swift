@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Everything the sidebar can open. Items without a real screen yet show a placeholder.
 enum SidebarDestination: String, CaseIterable, Identifiable {
-    case archive, reminders, currency
+    case purchases, archive, reminders, currency
     case importExport, iCloudSync
     case help, privacy, rate
     case pro
@@ -11,6 +11,7 @@ enum SidebarDestination: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
+        case .purchases: String(localized: "One-time purchases")
         case .archive: String(localized: "Archive")
         case .reminders: String(localized: "Reminders")
         case .currency: String(localized: "Currency")
@@ -25,6 +26,7 @@ enum SidebarDestination: String, CaseIterable, Identifiable {
 
     var systemImage: String {
         switch self {
+        case .purchases: "bag"
         case .archive: "archivebox"
         case .reminders: "bell"
         case .currency: "dollarsign.circle"
@@ -46,7 +48,7 @@ struct SidebarSection: Identifiable {
     /// Built on each call so titles follow the current language.
     static var all: [SidebarSection] {
         [
-            SidebarSection(id: "main", title: nil, items: [.archive, .reminders, .currency]),
+            SidebarSection(id: "main", title: nil, items: [.purchases, .archive, .reminders, .currency]),
             SidebarSection(id: "data", title: String(localized: "Data"), items: [.importExport, .iCloudSync]),
             SidebarSection(id: "support", title: String(localized: "Support"), items: [.help, .privacy, .rate]),
         ]

@@ -19,6 +19,7 @@ struct MockDataTests {
         #expect(try repository.subscriptions().count == 18)
         #expect(try repository.groups().map(\.name) == ["Family", "Flat"])
         #expect(try repository.members().count == 7)
+        #expect(try repository.purchases().count == 6)
         #expect(try repository.profile().displayName == "Alex")
     }
 

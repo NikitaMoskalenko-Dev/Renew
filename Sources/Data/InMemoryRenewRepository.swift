@@ -12,6 +12,7 @@ final class InMemoryRenewRepository: RenewRepository {
         subscriptions: [Subscription] = [],
         members: [Member] = [],
         groups: [SubscriptionGroup] = [],
+        purchases: [OneTimePurchase] = [],
         profile: UserProfile = UserProfile(displayName: String(localized: "Me")),
         now: @escaping () -> Date = { .now }
     ) {
@@ -28,6 +29,9 @@ final class InMemoryRenewRepository: RenewRepository {
         for (index, subscription) in subscriptions.enumerated() {
             records.append(SyncRecord(subscription, createdAt: base.addingTimeInterval(Double(index)), updatedAt: base))
         }
+        for (index, purchase) in purchases.enumerated() {
+            records.append(SyncRecord(purchase, createdAt: base.addingTimeInterval(Double(index)), updatedAt: base))
+        }
     }
 
     // MARK: Reading
@@ -43,6 +47,11 @@ final class InMemoryRenewRepository: RenewRepository {
     func members() throws -> [Member] { live(.member).compactMap(\.memberValue) }
     func groups() throws -> [SubscriptionGroup] { live(.group).compactMap(\.groupValue) }
     func profile() throws -> UserProfile { storedProfile }
+
+    func purchases() throws -> [OneTimePurchase] {
+        // Newest date first; on the same date the one added last first, like the SwiftData store.
+        live(.purchase).reversed().compactMap(\.purchaseValue).sorted { $0.date > $1.date }
+    }
 
     // MARK: Writing
 
@@ -83,6 +92,12 @@ final class InMemoryRenewRepository: RenewRepository {
     }
 
     func deleteGroup(id: SubscriptionGroup.ID) throws { tombstone(.group, id) }
+
+    func upsert(_ purchase: OneTimePurchase) throws {
+        store({ SyncRecord(purchase, createdAt: $0, updatedAt: $1) }, kind: .purchase, id: purchase.id)
+    }
+
+    func deletePurchase(id: OneTimePurchase.ID) throws { tombstone(.purchase, id) }
 
     func save(_ profile: UserProfile) throws { storedProfile = profile }
 
