@@ -50,7 +50,8 @@ struct AddSubscriptionSheet: View {
     }
 }
 
-private struct OptionRow: View {
+/// A card that leads to one way of adding something.
+struct OptionRow: View {
     let systemImage: String
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey

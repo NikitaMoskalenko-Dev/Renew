@@ -23,6 +23,8 @@ struct PriceFinderTests {
         ("9,99 €", "9.99", "EUR"), ("€9,99", "9.99", "EUR"), ("9.99€", "9.99", "EUR"),
         ("£1,299.00", "1299.00", "GBP"), ("1.299,00 €", "1299.00", "EUR"), ("CA$7.99", "7.99", "CAD"),
         ("Renews Jun 12 · $22.99/month", "22.99", "USD"),
+        ("149,00 ₽", "149.00", "RUB"), ("299 руб.", "299", "RUB"), ("RUB 99", "99", "RUB"), ("79 ₴", "79", "UAH"),
+        ("1 490,00 ₽", "1490.00", "RUB"), ("12\u{00A0}990 ₽", "12990", "RUB"), ("2\u{202F}499,00 zł", "2499.00", "PLN"),
     ])
     func readsAmountsNextToACurrency(text: String, amount: String, currency: String) throws {
         let match = try #require(PriceFinder.find(in: text))

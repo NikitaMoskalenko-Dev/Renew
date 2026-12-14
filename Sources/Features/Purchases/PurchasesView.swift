@@ -53,7 +53,7 @@ struct PurchasesView: View {
             }
         }
         .sheet(isPresented: $isAdding) {
-            NavigationStack { PurchaseFormView(viewModel: PurchaseFormViewModel(store: store)) }
+            AddPurchaseSheet()
         }
         .sheet(item: $editing) { purchase in
             NavigationStack { PurchaseFormView(viewModel: PurchaseFormViewModel(store: store, editing: purchase)) }
@@ -84,7 +84,7 @@ private struct PurchaseRow: View {
                 Text(purchase.name)
                     .font(.renewHeadline)
                     .foregroundStyle(Color.renew.textPrimary)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Text(app.isEmpty ? day : "\(app) · \(day)")
                     .font(.renewFootnote)
                     .foregroundStyle(Color.renew.textSecondary)
@@ -172,9 +172,16 @@ struct PurchaseFormView: View {
     @State private var viewModel: PurchaseFormViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsDelete = false
+    /// Set when the form is pushed inside the add flow: closes the whole flow. Without it the form is a sheet of its own.
+    private let onFinish: (() -> Void)?
 
-    init(viewModel: PurchaseFormViewModel) {
+    init(viewModel: PurchaseFormViewModel, onFinish: (() -> Void)? = nil) {
         _viewModel = State(initialValue: viewModel)
+        self.onFinish = onFinish
+    }
+
+    private func finish() {
+        if let onFinish { onFinish() } else { dismiss() }
     }
 
     var body: some View {
@@ -231,12 +238,14 @@ struct PurchaseFormView: View {
         .navigationTitle(viewModel.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { dismiss() }
+            if onFinish == nil {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button(viewModel.isEditing ? "Save" : "Add") {
-                    if viewModel.save() { dismiss() }
+                    if viewModel.save() { finish() }
                 }
                 .fontWeight(.semibold)
             }
@@ -244,7 +253,7 @@ struct PurchaseFormView: View {
         .confirmationDialog("Delete this purchase?", isPresented: $confirmsDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 viewModel.delete()
-                dismiss()
+                finish()
             }
         }
     }
